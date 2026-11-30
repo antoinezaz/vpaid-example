@@ -101,3 +101,32 @@ delay, and no tracker fires twice.
 | `vast-vpaid-player-with-mp4.xml` | Same, with an MP4 alongside the VPAID media file |
 | `vast-vpaid-htv.xml` | HTV creative |
 | `vast-vpaid-ias.xml` | IAS wrapper |
+| `vast-vpaid-amazon.xml` + `amazon-vpaid.js` | Real Amazon DSP VPAID (see below) |
+
+## Amazon DSP VPAID (ADV-23606)
+
+`amazon-vpaid.js` is a verbatim copy of the VPAID Amazon DSP served on Open Auction (campaign
+223113, creative 285657, `prog_creative_id` 58_301112937143232, captured 2026-11-30). It plays in
+our `videoSlot`, and its `startAd()` does, in this order:
+
+1. fires `AdImpression`;
+2. calls `videoSlot.play()`, whose rejection calls `pauseAd()` (`AdPaused`);
+3. fires `AdStarted`.
+
+When autoplay is refused (Safari iOS in Low Power Mode), the creative sends `AdImpression` and
+`AdStarted` but the video never moves. Our `creativeView` goes out, the VAST `<Impression>` goes
+out, and nothing else: no `start`, no quartiles, no format impression.
+
+`vast-vpaid-amazon.xml` is the inline VAST Amazon returned for that creative, rewritten so that
+replaying it never contacts Amazon:
+
+- every tracker (`Error`, `Impression`, `Tracking`, `ClickTracking`) and every click-through
+  (video, `AdParameters.clickThroughUrl`, AdChoices) points to `https://localhost/amazon/<event>`.
+  The `-iab` suffix marks Amazon's second, IAB-style set of quartile trackers. The original
+  `<Impression>` was `about:blank`;
+- `vu`, `vuInstr` and `vuParams` are removed from `AdParameters`, so the creative does not load
+  Amazon's viewability script;
+- the video (`amazon-vpaid.mp4`, the 576p rendition) and the AdChoices icon (`amazon-adchoices.png`)
+  are served from this repo. Amazon also listed a 360p and a 1080p rendition; they are dropped
+  because the creative always plays the first entry of `videos` (it reads `metadata.bitRate`, while
+  the VAST provides `metadata.bitrate`).

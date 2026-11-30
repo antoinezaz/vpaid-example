@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="3.0">
+  <Ad id="301112937143232">
+    <InLine>
+      <AdSystem><![CDATA[S9_DA]]></AdSystem>
+      <AdTitle><![CDATA[Lot de 6 filtres à eau pour machine à café avec adoucisseur de charbon actif pour ECAM, ETAM, EC, BC Serie]]></AdTitle>
+      <Description><![CDATA[Lot de 6 filtres à eau pour machine à café avec adoucisseur de charbon actif pour ECAM, ETAM, EC, BC Serie]]></Description>
+      <Error><![CDATA[https://localhost/amazon/error?code=[ERRORCODE]]]></Error><Impression><![CDATA[https://localhost/amazon/impression]]></Impression><Creatives>
+        <Creative id="S9_DA_creativeId" adID="301112937143232">
+          <Linear>
+            <Duration><![CDATA[00:00:35]]></Duration>
+            <AdParameters><![CDATA[{"videoDelivery":"progressive","adCfid":"301112937143232","clickThroughUrl":"https://localhost/amazon/clickthrough","adTitle":"Lot de 6 filtres à eau pour machine à café avec adoucisseur de charbon actif pour ECAM, ETAM, EC, BC Serie","description":"Lot de 6 filtres à eau pour machine à café avec adoucisseur de charbon actif pour ECAM, ETAM, EC, BC Serie","videos":[{"metadata":{"bitrate":1276932},"transcodeType":"MEDIUM","url":"https://cdn.jsdelivr.net/gh/antoinezaz/vpaid-example@main/amazon-vpaid.mp4"}],"vpaidVersion":"2.0","duration":35,"adSystem":"S9_DA","skippableState":true,"width":16,"creativeCfid":"S9_DA_creativeId","height":9}]]></AdParameters>
+            <VideoClicks>
+              <ClickThrough><![CDATA[https://localhost/amazon/clickthrough]]></ClickThrough>
+            <ClickTracking><![CDATA[https://localhost/amazon/clicktracking]]></ClickTracking></VideoClicks>
+            <MediaFiles>
+              <MediaFile apiFramework="VPAID" height="9" width="16" delivery="progressive" type="application/javascript"><![CDATA[https://cdn.jsdelivr.net/gh/antoinezaz/vpaid-example@main/amazon-vpaid.js]]></MediaFile>
+            </MediaFiles>
+            <Icons>
+              <Icon program="AdChoices" width="15" height="15" xPosition="left" yPosition="4">
+                <StaticResource creativeType="image/png"><![CDATA[https://cdn.jsdelivr.net/gh/antoinezaz/vpaid-example@main/amazon-adchoices.png]]></StaticResource>
+                <IconClicks>
+                  <IconClickThrough><![CDATA[https://localhost/amazon/adchoices]]></IconClickThrough>
+                </IconClicks>
+              </Icon>
+            </Icons>
+            <TrackingEvents>
+              <Tracking event="firstQuartile"><![CDATA[https://localhost/amazon/firstQuartile-iab]]></Tracking>
+              <Tracking event="midpoint"><![CDATA[https://localhost/amazon/midpoint-iab]]></Tracking>
+              <Tracking event="thirdQuartile"><![CDATA[https://localhost/amazon/thirdQuartile-iab]]></Tracking>
+              <Tracking event="complete"><![CDATA[https://localhost/amazon/complete-iab]]></Tracking>
+              <Tracking event="unmute"><![CDATA[https://localhost/amazon/unmute-iab]]></Tracking>
+              <Tracking event="progress" offset="00:00:05.000"><![CDATA[https://localhost/amazon/progress-5s-iab]]></Tracking>
+            <Tracking event="start"><![CDATA[https://localhost/amazon/start]]></Tracking><Tracking event="firstQuartile"><![CDATA[https://localhost/amazon/firstQuartile]]></Tracking><Tracking event="midpoint"><![CDATA[https://localhost/amazon/midpoint]]></Tracking><Tracking event="thirdQuartile"><![CDATA[https://localhost/amazon/thirdQuartile]]></Tracking><Tracking event="complete"><![CDATA[https://localhost/amazon/complete]]></Tracking><Tracking event="pause"><![CDATA[https://localhost/amazon/pause]]></Tracking><Tracking event="resume"><![CDATA[https://localhost/amazon/resume]]></Tracking></TrackingEvents>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>
